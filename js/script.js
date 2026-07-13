@@ -10,16 +10,16 @@ const defaultState = {
         hobby: "인형 뜯기"
     },
     photoUrls: {
-        chocoMain: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=800",
-        idcardChoco: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&q=80&w=800",
-        likes1: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=400",
-        likes2: "https://images.unsplash.com/photo-1541599540903-216a46ca1ad0?auto=format&fit=crop&q=80&w=400",
-        dislikes1: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=400",
-        dislikes2: "https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=400",
-        pose1: "https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&q=80&w=400",
-        pose2: "https://images.unsplash.com/photo-1537151608828-ea2b117b6281?auto=format&fit=crop&q=80&w=400",
-        pose3: "https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&q=80&w=400",
-        butler: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400"
+        chocoMain: "./images/choco_index.jpg",
+        idcardChoco: "./images/choco_ profile.jpg",
+        likes1: "./images/choco_like1.jpg",
+        likes2: "./images/choco_like2.jpg",
+        dislikes1: "https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&q=80&w=400",
+        dislikes2: "https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&q=80&w=400",
+        pose1: "./images/choco_pose1.jpg",
+        pose2: "./images/choco_pose2.jpg",
+        pose3: "./images/choco_pose3.jpg",
+        butler: "./images/identification.jpg"
     }
 };
 
