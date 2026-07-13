@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초코네 집 - 메인</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { poodle: { light: '#D7A15C', dark: '#5C3A21', accent: '#F3E5D8' } }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-800 flex flex-col items-center justify-between p-4 md:p-8">
+
+    <!-- [공통 헤더] -->
+    <header class="w-full max-w-4xl bg-white/20 backdrop-blur-md rounded-2xl p-4 mb-6 flex justify-between items-center border border-white/25 shadow-lg sticky top-4 z-40">
+        <a href="index.html" class="text-white font-black text-2xl flex items-center gap-2 drop-shadow-md">
+            <span>🐶</span> 초코네 집
+        </a>
+        <nav class="hidden md:flex items-center gap-2 text-white font-medium">
+            <a href="index.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10 transition-all" data-page="index.html">홈</a>
+            <a href="idcard.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10 transition-all" data-page="idcard.html">신분증</a>
+            <a href="likes.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10 transition-all" data-page="likes.html">호불호</a>
+            <a href="poses.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10 transition-all" data-page="poses.html">맞춤자세</a>
+            <a href="butler.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10 transition-all" data-page="butler.html">집사소개</a>
+        </nav>
+        <div class="md:hidden">
+            <button onclick="toggleMobileMenu()" class="text-white text-2xl">☰</button>
+        </div>
+    </header>
+
+    <!-- 모바일 메뉴 -->
+    <div id="mobileMenu" class="hidden fixed top-24 left-4 right-4 bg-poodle-dark/95 backdrop-blur-lg rounded-2xl p-4 flex flex-col gap-2 text-center text-white border border-white/15 shadow-2xl z-40">
+        <a href="index.html" class="py-2.5 border-b border-white/10">홈</a>
+        <a href="idcard.html" class="py-2.5 border-b border-white/10">신분증</a>
+        <a href="likes.html" class="py-2.5 border-b border-white/10">호불호 리스트</a>
+        <a href="poses.html" class="py-2.5 border-b border-white/10">댕댕이 맞춤 자세</a>
+        <a href="butler.html" class="py-2.5">멍집사 프로필</a>
+    </div>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center mb-8 page-fade-in">
+        <section class="w-full bg-white/95 rounded-3xl p-6 md:p-10 shadow-2xl border border-white/30 flex flex-col items-center text-center">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="bg-poodle-dark text-white px-3 py-1 rounded-full text-xs font-semibold tracking-wider">MY LOVELY PET</span>
+                <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+                    💖 <span id="homeHeartCount">0</span>
+                </span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl font-black text-poodle-dark mb-2 cute-font tracking-wide">
+                곰 닮은 귀여운 파수꾼, 초코 🧸
+            </h1>
+            <p class="text-gray-600 md:text-lg mb-6 max-w-md font-medium leading-relaxed">
+                집 앞에서 모두를 기다리며 활기차게 반겨주는 파수꾼
+            </p>
+
+            <!-- 중앙 초코 이미지 -->
+            <div class="relative w-60 h-60 md:w-72 md:h-72 rounded-full overflow-hidden border-8 border-poodle-light shadow-2xl mb-6 group cursor-pointer" onclick="openPhotoUploader('chocoMain')">
+                <img id="chocoMainImg" src="" alt="초코 메인" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-center items-center text-white">
+                    <span>📸 사진 주소 수정</span>
+                </div>
+            </div>
+
+            <!-- 미니 기분 지수 위젯 -->
+            <div class="w-full max-w-md bg-poodle-accent/30 rounded-2xl p-4 mb-8 border border-poodle-light/30">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-xs font-bold text-poodle-dark">⚡ 실시간 초코 기분 지수</span>
+                    <span id="poodleMoodText" class="text-xs font-black">로딩 중...</span>
+                </div>
+                <div class="w-full bg-gray-200 h-3 rounded-full overflow-hidden mb-3">
+                    <div id="poodleMoodBar" class="bg-gradient-to-r from-amber-400 to-amber-600 h-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="interactChoco('feed')" class="flex-1 bg-white hover:bg-poodle-accent/50 text-poodle-dark font-bold text-xs py-2 px-3 rounded-xl border border-poodle-light/40 shadow-sm transition-all">🍖 간식 주기</button>
+                    <button onclick="interactChoco('play')" class="flex-1 bg-white hover:bg-poodle-accent/50 text-poodle-dark font-bold text-xs py-2 px-3 rounded-xl border border-poodle-light/40 shadow-sm transition-all">🧸 인형 놀이</button>
+                </div>
+            </div>
+
+            <!-- 하이퍼링크 3개 버튼 구성 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-2xl">
+                <a href="idcard.html" class="flex items-center justify-between p-4 bg-poodle-accent hover:bg-poodle-light/40 text-poodle-dark rounded-2xl border border-poodle-light/50 font-bold text-lg shadow-sm">
+                    <span class="flex items-center gap-3">🪪 멍멍이 신분증</span>
+                    <span class="text-xs bg-poodle-dark text-white px-2 py-1 rounded-md">이동</span>
+                </a>
+                <a href="likes.html" class="flex items-center justify-between p-4 bg-poodle-accent hover:bg-poodle-light/40 text-poodle-dark rounded-2xl border border-poodle-light/50 font-bold text-lg shadow-sm">
+                    <span class="flex items-center gap-3">⚖️ 호불호 리스트</span>
+                    <span class="text-xs bg-poodle-dark text-white px-2 py-1 rounded-md">이동</span>
+                </a>
+                <a href="poses.html" class="flex items-center justify-between p-4 bg-poodle-accent hover:bg-poodle-light/40 text-poodle-dark rounded-2xl border border-poodle-light/50 font-bold text-lg shadow-sm">
+                    <span class="flex items-center gap-3">🧘‍♀️ 댕댕이 맞춤 자세</span>
+                    <span class="text-xs bg-poodle-dark text-white px-2 py-1 rounded-md">이동</span>
+                </a>
+                <a href="butler.html" class="flex items-center justify-between p-4 bg-poodle-dark text-white hover:bg-poodle-dark/90 rounded-2xl font-bold text-lg shadow-sm">
+                    <span class="flex items-center gap-3">👨‍💻 멍집사 프로필</span>
+                    <span class="text-xs bg-poodle-light text-poodle-dark px-2 py-1 rounded-md">이동</span>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- [공통 모달: 업로드] -->
+    <div id="photoUploadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">📸 이미지 주소 변경</h3>
+            <input type="text" id="imgUrlInput" class="w-full p-2.5 border rounded-lg text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closePhotoUploader()" class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-semibold">취소</button>
+                <button onclick="submitNewPhoto()" class="px-4 py-2 bg-poodle-dark text-white rounded-lg text-sm font-semibold">적용</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 컨테이너 -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <footer class="w-full max-w-4xl bg-white/5 text-center text-xs text-white/60 p-3 rounded-xl border border-white/10">
+        &copy; 2026 Choco Home. All Rights Reserved.
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
+

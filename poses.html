@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초코의 맞춤 자세 Best 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { poodle: { light: '#D7A15C', dark: '#5C3A21', accent: '#F3E5D8' } } } } }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-800 flex flex-col items-center justify-between p-4 md:p-8">
+
+    <!-- [공통 헤더] -->
+    <header class="w-full max-w-4xl bg-white/20 backdrop-blur-md rounded-2xl p-4 mb-6 flex justify-between items-center border border-white/25 shadow-lg sticky top-4 z-40">
+        <a href="index.html" class="text-white font-black text-2xl flex items-center gap-2">
+            <span>🐶</span> 초코네 집
+        </a>
+        <nav class="hidden md:flex items-center gap-2 text-white font-medium">
+            <a href="index.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="index.html">홈</a>
+            <a href="idcard.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="idcard.html">신분증</a>
+            <a href="likes.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="likes.html">호불호</a>
+            <a href="poses.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="poses.html">맞춤자세</a>
+            <a href="butler.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="butler.html">집사소개</a>
+        </nav>
+        <div class="md:hidden">
+            <button onclick="toggleMobileMenu()" class="text-white text-2xl">☰</button>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="hidden fixed top-24 left-4 right-4 bg-poodle-dark/95 backdrop-blur-lg rounded-2xl p-4 flex flex-col gap-2 text-center text-white border border-white/15 z-40">
+        <a href="index.html" class="py-2.5 border-b border-white/10">홈</a>
+        <a href="idcard.html" class="py-2.5 border-b border-white/10">신분증</a>
+        <a href="likes.html" class="py-2.5 border-b border-white/10">호불호 리스트</a>
+        <a href="poses.html" class="py-2.5 border-b border-white/10">댕댕이 맞춤 자세</a>
+        <a href="butler.html" class="py-2.5">멍집사 프로필</a>
+    </div>
+
+    <!-- 댕댕이 맞춤 자세 메인 콘텐츠 -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center mb-8 page-fade-in">
+        <section class="w-full bg-white/95 rounded-3xl p-6 md:p-10 shadow-2xl border border-white/30 flex flex-col items-center">
+            <h2 class="text-3xl font-black text-poodle-dark mb-3 cute-font flex items-center gap-2">
+                🧘‍♀️ 초코의 댕댕이 맞춤 자세 Best 3
+            </h2>
+            <p class="text-gray-500 text-sm mb-8 text-center">푸들 초코의 전매특허 시그니처 포즈 3가지입니다.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+                <!-- 자세 1: 도넛 -->
+                <div class="bg-poodle-accent/20 rounded-2xl p-4 border flex flex-col items-center">
+                    <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-gray-200 group cursor-pointer" onclick="openPhotoUploader('pose1')">
+                        <img id="pose1Img" src="" alt="도넛" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex justify-center items-center text-white text-xs">변경</div>
+                    </div>
+                    <h3 class="font-bold text-lg text-poodle-dark mb-1">1. 🍩 도넛 자세</h3>
+                    <p class="text-xs text-gray-600 text-center leading-relaxed">온 몸을 동그랗게 구부려 도넛 모양으로 웅크려 꿀잠을 자는 무해한 자세입니다.</p>
+                </div>
+
+                <!-- 자세 2: 손 모으기 -->
+                <div class="bg-poodle-accent/20 rounded-2xl p-4 border flex flex-col items-center">
+                    <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-gray-200 group cursor-pointer" onclick="openPhotoUploader('pose2')">
+                        <img id="pose2Img" src="" alt="손모으기" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex justify-center items-center text-white text-xs">변경</div>
+                    </div>
+                    <h3 class="font-bold text-lg text-poodle-dark mb-1">2. 🐾 손 모아 보기</h3>
+                    <p class="text-xs text-gray-600 text-center leading-relaxed">앞발을 정갈하게 교차해 모으고 눈을 초롱초롱 뜨며 위를 응시하는 필살 애교 자세입니다.</p>
+                </div>
+
+                <!-- 자세 3: 간식 주세요 -->
+                <div class="bg-poodle-accent/20 rounded-2xl p-4 border flex flex-col items-center">
+                    <div class="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-gray-200 group cursor-pointer" onclick="openPhotoUploader('pose3')">
+                        <img id="pose3Img" src="" alt="간식주세요" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex justify-center items-center text-white text-xs">변경</div>
+                    </div>
+                    <h3 class="font-bold text-lg text-poodle-dark mb-1">3. 🍖 간식 주세요!</h3>
+                    <p class="text-xs text-gray-600 text-center leading-relaxed">뒷다리로만 번쩍 일어나 앞발을 위아래로 힘차게 터는 필살 간식 어필 댄스입니다.</p>
+                </div>
+            </div>
+
+            <a href="index.html" class="mt-8 px-6 py-2 bg-poodle-dark text-white rounded-full font-bold hover:bg-poodle-light text-sm">🏠 홈으로</a>
+        </section>
+    </main>
+
+    <!-- [공통 모달: 업로드] -->
+    <div id="photoUploadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">📸 이미지 주소 변경</h3>
+            <input type="text" id="imgUrlInput" class="w-full p-2.5 border rounded-lg text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closePhotoUploader()" class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-semibold">취소</button>
+                <button onclick="submitNewPhoto()" class="px-4 py-2 bg-poodle-dark text-white rounded-lg text-sm font-semibold">적용</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

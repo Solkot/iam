@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초코의 신분증</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { poodle: { light: '#D7A15C', dark: '#5C3A21', accent: '#F3E5D8' } } } } }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-800 flex flex-col items-center justify-between p-4 md:p-8">
+
+    <!-- [공통 헤더] -->
+    <header class="w-full max-w-4xl bg-white/20 backdrop-blur-md rounded-2xl p-4 mb-6 flex justify-between items-center border border-white/25 shadow-lg sticky top-4 z-40">
+        <a href="index.html" class="text-white font-black text-2xl flex items-center gap-2">
+            <span>🐶</span> 초코네 집
+        </a>
+        <nav class="hidden md:flex items-center gap-2 text-white font-medium">
+            <a href="index.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="index.html">홈</a>
+            <a href="idcard.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="idcard.html">신분증</a>
+            <a href="likes.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="likes.html">호불호</a>
+            <a href="poses.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="poses.html">맞춤자세</a>
+            <a href="butler.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="butler.html">집사소개</a>
+        </nav>
+        <div class="md:hidden">
+            <button onclick="toggleMobileMenu()" class="text-white text-2xl">☰</button>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="hidden fixed top-24 left-4 right-4 bg-poodle-dark/95 backdrop-blur-lg rounded-2xl p-4 flex flex-col gap-2 text-center text-white border border-white/15 z-40">
+        <a href="index.html" class="py-2.5 border-b border-white/10">홈</a>
+        <a href="idcard.html" class="py-2.5 border-b border-white/10">신분증</a>
+        <a href="likes.html" class="py-2.5 border-b border-white/10">호불호 리스트</a>
+        <a href="poses.html" class="py-2.5 border-b border-white/10">댕댕이 맞춤 자세</a>
+        <a href="butler.html" class="py-2.5">멍집사 프로필</a>
+    </div>
+
+    <!-- 신분증 정보 기입용 메인 콘텐츠 -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center mb-8 page-fade-in">
+        <section class="w-full bg-white/95 rounded-3xl p-6 md:p-10 shadow-2xl border border-white/30 flex flex-col items-center">
+            <h2 class="text-3xl font-black text-poodle-dark mb-6 cute-font flex items-center gap-2">
+                🪪 초코의 독도그(Dog-dog) 신분증
+            </h2>
+            
+            <div class="w-full grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                <!-- 왼쪽 사진 액자 -->
+                <div class="md:col-span-5 flex flex-col items-center">
+                    <div class="relative w-56 h-56 md:w-64 md:h-64 bg-poodle-accent p-3 rounded-2xl shadow-xl border-4 border-poodle-dark transform -rotate-2 hover:rotate-0 transition-transform duration-300 group cursor-pointer" onclick="openPhotoUploader('idcardChoco')">
+                        <img id="idcardChocoImg" src="" alt="증명사진" class="w-full h-full object-cover rounded-lg">
+                        <div class="absolute inset-3 bg-black/40 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity flex justify-center items-center text-white">
+                            <span>📸 사진 변경</span>
+                        </div>
+                    </div>
+                    <span class="text-sm font-semibold text-poodle-dark mt-4">Choco 🐾</span>
+                </div>
+
+                <!-- 오른쪽 프로필 카드 -->
+                <div class="md:col-span-7 bg-white border-2 border-poodle-light/40 rounded-2xl p-6 shadow-md relative overflow-hidden">
+                    <div class="border-b pb-4 mb-4 flex justify-between items-end">
+                        <div>
+                            <span class="text-xs font-bold text-poodle-light uppercase">Canine ID card</span>
+                            <h3 class="text-xl font-bold text-poodle-dark">등록번호: #2013-CHOCO</h3>
+                        </div>
+                        <button onclick="openProfileEditor()" class="text-xs bg-poodle-light hover:bg-poodle-dark text-white px-2.5 py-1 rounded-md font-bold transition-colors">✍️ 편집</button>
+                    </div>
+
+                    <div class="space-y-4 text-sm md:text-base">
+                        <div class="grid grid-cols-3 border-b pb-2">
+                            <span class="font-bold text-gray-400">이름</span>
+                            <span id="idcard-name" class="col-span-2 font-bold text-poodle-dark"></span>
+                        </div>
+                        <div class="grid grid-cols-3 border-b pb-2">
+                            <span class="font-bold text-gray-400">견종</span>
+                            <span id="idcard-breed" class="col-span-2 text-gray-700"></span>
+                        </div>
+                        <div class="grid grid-cols-3 border-b pb-2">
+                            <span class="font-bold text-gray-400">나이</span>
+                            <span id="idcard-age" class="col-span-2 text-gray-700"></span>
+                        </div>
+                        <div class="grid grid-cols-3 border-b pb-2">
+                            <span class="font-bold text-gray-400">성격</span>
+                            <span id="idcard-personality" class="col-span-2 text-gray-700"></span>
+                        </div>
+                        <div class="grid grid-cols-3 pb-1">
+                            <span class="font-bold text-gray-400">취미</span>
+                            <span id="idcard-hobby" class="col-span-2 text-gray-700"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="index.html" class="mt-8 px-6 py-2 bg-poodle-dark text-white rounded-full font-bold hover:bg-poodle-light transition-colors text-sm">🏠 홈으로 돌아가기</a>
+        </section>
+    </main>
+
+    <!-- [공통 모달: 프로필 편집] -->
+    <div id="profileEditModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-poodle-dark mb-4">✍️ 프로필 실시간 수정</h3>
+            <div class="space-y-2 text-sm">
+                <input type="text" id="edit-name" placeholder="이름" class="w-full p-2 border rounded-lg">
+                <input type="text" id="edit-breed" placeholder="견종" class="w-full p-2 border rounded-lg">
+                <input type="text" id="edit-age" placeholder="나이" class="w-full p-2 border rounded-lg">
+                <textarea id="edit-personality" placeholder="성격" class="w-full p-2 border rounded-lg"></textarea>
+                <input type="text" id="edit-hobby" placeholder="취미" class="w-full p-2 border rounded-lg">
+            </div>
+            <div class="flex justify-end gap-2 mt-4">
+                <button onclick="closeProfileEditor()" class="px-4 py-2 bg-gray-100 rounded-lg text-xs font-semibold">취소</button>
+                <button onclick="saveProfile()" class="px-4 py-2 bg-poodle-dark text-white rounded-lg text-xs font-semibold">저장</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- [공통 모달: 업로드] -->
+    <div id="photoUploadModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl">
+            <h3 class="text-lg font-bold text-gray-800 mb-2">📸 이미지 주소 변경</h3>
+            <input type="text" id="imgUrlInput" class="w-full p-2.5 border rounded-lg text-sm mb-4">
+            <div class="flex justify-end gap-2">
+                <button onclick="closePhotoUploader()" class="px-4 py-2 bg-gray-100 rounded-lg text-sm font-semibold">취소</button>
+                <button onclick="submitNewPhoto()" class="px-4 py-2 bg-poodle-dark text-white rounded-lg text-sm font-semibold">적용</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

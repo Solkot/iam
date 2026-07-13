@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>초코의 호불호 리스트</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { poodle: { light: '#D7A15C', dark: '#5C3A21', accent: '#F3E5D8' } } } } }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="text-gray-800 flex flex-col items-center justify-between p-4 md:p-8">
+
+    <!-- [공통 헤더] -->
+    <header class="w-full max-w-4xl bg-white/20 backdrop-blur-md rounded-2xl p-4 mb-6 flex justify-between items-center border border-white/25 shadow-lg sticky top-4 z-40">
+        <a href="index.html" class="text-white font-black text-2xl flex items-center gap-2">
+            <span>🐶</span> 초코네 집
+        </a>
+        <nav class="hidden md:flex items-center gap-2 text-white font-medium">
+            <a href="index.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="index.html">홈</a>
+            <a href="idcard.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="idcard.html">신분증</a>
+            <a href="likes.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="likes.html">호불호</a>
+            <a href="poses.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="poses.html">맞춤자세</a>
+            <a href="butler.html" class="nav-btn px-3 py-1.5 rounded-xl hover:bg-white/10" data-page="butler.html">집사소개</a>
+        </nav>
+        <div class="md:hidden">
+            <button onclick="toggleMobileMenu()" class="text-white text-2xl">☰</button>
+        </div>
+    </header>
+
+    <div id="mobileMenu" class="hidden fixed top-24 left-4 right-4 bg-poodle-dark/95 backdrop-blur-lg rounded-2xl p-4 flex flex-col gap-2 text-center text-white border border-white/15 z-40">
+        <a href="index.html" class="py-2.5 border-b border-white/10">홈</a>
+        <a href="idcard.html" class="py-2.5 border-b border-white/10">신분증</a>
+        <a href="likes.html" class="py-2.5 border-b border-white/10">호불호 리스트</a>
+        <a href="poses.html" class="py-2.5 border-b border-white/10">댕댕이 맞춤 자세</a>
+        <a href="butler.html" class="py-2.5">멍집사 프로필</a>
+    </div>
+
+    <!-- 호불호 대각선 리스크 메인 콘텐츠 -->
+    <main class="w-full max-w-4xl flex-grow flex items-center justify-center mb-8 page-fade-in">
+        <section class="w-full bg-white/95 rounded-3xl p-6 md:p-10 shadow-2xl border border-white/30 flex flex-col items-center">
+            <h2 class="text-3xl font-black text-poodle-dark mb-2 cute-font flex items-center gap-2">
+                ⚖️ 초코의 호불호(Likes & Dislikes) 리스트
+            </h2>
+            <p class="text-gray-500 text-xs mb-8 text-center">각 카드를 클릭하면 초코의 실시간 반응과 설명을 볼 수 있습니다!</p>
+            
+            <div class="relative w-full max-w-2xl min-h-[480px] md:min-h-[520px] flex items-center justify-center">
+                <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                    <div class="w-full h-[1px] bg-poodle-light/10 rotate-12"></div>
+                    <div class="w-full h-[1px] bg-poodle-light/10 -rotate-12"></div>
+                </div>
+
+                <!-- 1. Likes - 산책 후 간식 -->
+                <div onclick="openReactionModal('산책 후 간식 🍖', '산책 실컷 하고 물 한잔 들이켠 후에 먹는 영양만점 수제 간식! 가장 사랑하는 시간!', 'likes1')" 
+                     class="absolute top-0 left-0 md:left-4 w-5/12 max-w-[200px] bg-emerald-50 hover:bg-emerald-100 p-3 rounded-2xl shadow-lg border-2 border-emerald-300 transform -rotate-6 transition-all duration-300 cursor-pointer z-10">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-2">
+                        <img id="likes1Img" src="" alt="산책 후 간식" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">LIKE 💚</span>
+                    </div>
+                    <h4 class="font-bold text-emerald-800 text-center text-xs md:text-sm">🍖 산책 후 간식</h4>
+                </div>
+
+                <!-- 2. Likes - 인형 뜯기 -->
+                <div onclick="openReactionModal('인형 뜯기 🧸', '강력하게 솜을 뽑아내는 쾌감! 13살의 힘을 보여주는 터프한 놀이예요.', 'likes2')"
+                     class="absolute top-8 right-0 md:right-4 w-5/12 max-w-[200px] bg-emerald-50 hover:bg-emerald-100 p-3 rounded-2xl shadow-lg border-2 border-emerald-300 transform rotate-6 transition-all duration-300 cursor-pointer z-10">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-2">
+                        <img id="likes2Img" src="" alt="인형 뜯기" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-emerald-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">LIKE 💚</span>
+                    </div>
+                    <h4 class="font-bold text-emerald-800 text-center text-xs md:text-sm">🧸 인형 뜯기</h4>
+                </div>
+
+                <div class="z-20 bg-poodle-dark text-white p-4 rounded-full shadow-2xl border-4 border-white font-black text-xl animate-bounce">
+                    CHOCO
+                </div>
+
+                <!-- 3. Dislikes - 발톱 깎기 -->
+                <div onclick="openReactionModal('발톱 깎기 ✂️', '가위질 소리만 나도 웅크려 벌벌 떱니다. 너무 싫어해서 집사도 진땀 흘려요.', 'dislikes1')"
+                     class="absolute bottom-8 left-0 md:left-4 w-5/12 max-w-[200px] bg-rose-50 hover:bg-rose-100 p-3 rounded-2xl shadow-lg border-2 border-rose-300 transform rotate-3 transition-all duration-300 cursor-pointer z-10">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-2">
+                        <img id="dislikes1Img" src="" alt="발톱 깎기" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">DISLIKE 💔</span>
+                    </div>
+                    <h4 class="font-bold text-rose-800 text-center text-xs md:text-sm">✂️ 발톱 깎기</h4>
+                </div>
+
+                <!-- 4. Dislikes - 발청소 -->
+                <div onclick="openReactionModal('산책 후 발청소 🧼', '목욕탕 끌려가는 것 같은 축축한 기분은 정말 사양이에요!', 'dislikes2')"
+                     class="absolute bottom-0 right-0 md:right-4 w-5/12 max-w-[200px] bg-rose-50 hover:bg-rose-100 p-3 rounded-2xl shadow-lg border-2 border-rose-300 transform -rotate-6 transition-all duration-300 cursor-pointer z-10">
+                    <div class="relative aspect-square rounded-xl overflow-hidden mb-2">
+                        <img id="dislikes2Img" src="" alt="발청소" class="w-full h-full object-cover">
+                        <span class="absolute top-2 left-2 bg-rose-500 text-white text-xs font-bold px-2 py-0.5 rounded-full">DISLIKE 💔</span>
+                    </div>
+                    <h4 class="font-bold text-rose-800 text-center text-xs md:text-sm">🧼 산책 후 발청소</h4>
+                </div>
+            </div>
+
+            <a href="index.html" class="mt-8 px-6 py-2 bg-poodle-dark text-white rounded-full font-bold hover:bg-poodle-light text-sm">🏠 홈으로</a>
+        </section>
+    </main>
+
+    <!-- [공통 모달: 호불호 팝업] -->
+    <div id="reactionModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border transform scale-95 transition-all">
+            <div class="flex justify-between items-start mb-4">
+                <span id="modalTypeTag" class="text-xs font-bold px-2.5 py-1 rounded-full text-white"></span>
+                <button onclick="closeReactionModal()" class="text-gray-400 text-xl font-bold">&times;</button>
+            </div>
+            <div class="w-full aspect-video rounded-xl overflow-hidden mb-4">
+                <img id="modalImg" src="" alt="상세 사진" class="w-full h-full object-cover">
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-poodle-dark mb-2"></h3>
+            <p id="modalDesc" class="text-gray-600 text-sm mb-6"></p>
+            <div class="flex gap-2">
+                <button onclick="closeReactionModal()" class="flex-1 py-2 bg-gray-100 text-gray-700 rounded-xl font-semibold text-sm">닫기</button>
+                <button id="modalActionBtn" class="flex-1 py-2 rounded-xl font-semibold text-sm">리액션</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-2 pointer-events-none"></div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

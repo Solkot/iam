@@ -1,0 +1,40 @@
+@import url('[https://fonts.googleapis.com/css2?family=Cute+Font&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap](https://fonts.googleapis.com/css2?family=Cute+Font&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap)');
+
+/* 푸들 테마 고정형 그라데이션 배경 */
+body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: linear-gradient(135deg, #D7A15C 0%, #5C3A21 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+}
+
+.cute-font {
+    font-family: 'Cute Font', cursive;
+}
+
+/* 부드러운 스크롤 애니메이션 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 웹킷 브라우저 전용 스크롤바 커스텀 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+::-webkit-scrollbar-thumb {
+    background: #D7A15C;
+    border-radius: 999px;
+}
+
+/* 페이지 첫 진입 시 페이드 인 애니메이션 */
+.page-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
